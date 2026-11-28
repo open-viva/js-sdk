@@ -1,0 +1,45 @@
+{
+  "name": "@open-viva/js-sdk",
+  "version": "1.0.0",
+  "description": "complete zero dependency client for the classeviva (spaggiari) student api",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "classeviva",
+    "spaggiari",
+    "registro-elettronico",
+    "api",
+    "client"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/open-viva/js-sdk.git"
+  },
+  "homepage": "https://github.com/open-viva/js-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/open-viva/js-sdk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
