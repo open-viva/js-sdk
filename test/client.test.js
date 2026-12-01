@@ -98,7 +98,12 @@ test('downloads a notice attachment through the 302', async () => {
   assert.equal(file.fileName, 'Circolare.pdf');
   assert.equal(file.contentType, 'application/pdf');
   const cdn = log.find((r) => r.url.includes('cdndoc'));
-  assert.equal(cdn.headers.Cookie, undefined);
+  assert.equal(cdn.headers.Cookie, 'PHPSESSID=abc');
+  assert.equal(cdn.headers.Referer, 'https://web.spaggiari.eu/');
+  assert.match(cdn.headers.Accept, /^text\/html/);
+  const attach = log.find((r) => r.url.includes('/noticeboard/attach/'));
+  assert.match(attach.headers.Accept, /^text\/html/);
+  assert.equal(attach.headers.Referer, 'https://web.spaggiari.eu/fe/fam/old_bacheca');
 });
 
 test('normalizes empty maps in averages', async () => {

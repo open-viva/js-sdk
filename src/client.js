@@ -174,7 +174,7 @@ export class ClasseViva {
   }
 
   async #send(method, p, opts) {
-    const headers = { 'User-Agent': this.#ua, Accept: 'application/json', Cookie: this.jar.header() };
+    const headers = { 'User-Agent': this.#ua, Accept: 'application/json', Cookie: this.jar.header(), ...opts.headers };
     let body;
     if (opts.json !== undefined) {
       headers['Content-Type'] = 'application/json';
@@ -214,14 +214,22 @@ export class ClasseViva {
   }
 
   // binary answer, follows the 302 to the signed cdn url when there is one
-  async #download(method, p, opts = {}) {
-    let res = await this.request(method, p, { ...opts, redirect: 'manual' });
+  async #download(method, p, { referer, ...opts } = {}) {
+    // same headers a browser sends when it opens a file link
+    const nav = {
+      Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      'Accept-Language': 'it-IT,it;q=0.9,en-US;q=0.8,en;q=0.7',
+    };
+    let res = await this.request(method, p, { ...opts, headers: { ...nav, Referer: referer ?? `${ORIGIN}/` }, redirect: 'manual' });
     if (res.status >= 300 && res.status < 400) {
       const loc = res.headers.get('location');
       await res.arrayBuffer().catch(() => {});
       if (!loc) throw new ClasseVivaError('redirect without a location header', { status: res.status });
-      // signed url, no cookies needed
-      res = await this.#fetchRaw(new URL(loc, ORIGIN), { headers: { 'User-Agent': this.#ua } });
+      const target = new URL(loc, ORIGIN);
+      const headers = { 'User-Agent': this.#ua, ...nav, Referer: `${ORIGIN}/` };
+      // the browser sends the session cookies to the cdn too, only for spaggiari hosts
+      if (target.hostname.endsWith('.spaggiari.eu')) headers.Cookie = this.jar.header();
+      res = await this.#fetchRaw(target, { headers });
       if (!res.ok) throw new HttpError(`download failed: http ${res.status}`, { status: res.status });
     }
     return {
@@ -445,7 +453,9 @@ export class ClasseViva {
   }
 
   async noticeAttachment(evtCode, pubId, attachNum = 1) {
-    return this.#download('GET', await this.#s(`/noticeboard/attach/${seg(evtCode, pubId, attachNum)}`));
+    return this.#download('GET', await this.#s(`/noticeboard/attach/${seg(evtCode, pubId, attachNum)}`), {
+      referer: `${ORIGIN}/fe/fam/old_bacheca`,
+    });
   }
 
   // ---- notes ----

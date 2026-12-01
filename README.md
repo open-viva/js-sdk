@@ -54,7 +54,7 @@ const file = await cv.noticeAttachment(notice.evtCode, notice.pubId, 1);
 - list methods return plain arrays, a missing or empty list is always []
 - averages() turns the empty [] maps of the api into {}
 - agenda() drops events outside the requested range, the api may return later days
-- file downloads return `{ data, fileName, contentType }` and follow the signed cdn redirect for you, without sending your cookies to the cdn
+- file downloads return `{ data, fileName, contentType }` and follow the signed cdn redirect for you, sending the same browser like headers and session cookies the web client sends
 - every method that talks to the api throws a ClasseVivaError subclass on failure
 
 ### sessions
