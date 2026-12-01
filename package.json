@@ -1,6 +1,6 @@
 {
   "name": "@open-viva/js-sdk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "complete zero dependency client for the classeviva (spaggiari) student api",
   "type": "module",
   "main": "./src/index.js",

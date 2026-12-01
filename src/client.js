@@ -395,7 +395,7 @@ export class ClasseViva {
     const code = (isItem && homework.evtCode) || 'NEWDC';
     if (!Number.isInteger(evtId)) throw new TypeError('evtId must be an integer');
     const p = await this.#s(`/homeworks/setHomeworkMarkedDone/${seg(code, evtId)}`);
-    return this.json('POST', p, { form: { homeworkMarkedDone: String(done) } });
+    return this.json('POST', p, { json: { homeworkMarkedDone: Boolean(done) } });
   }
 
   // the ids a, b and c are positional and not fully documented

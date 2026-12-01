@@ -133,7 +133,7 @@ try {
 |---|---|
 | homeworks() | all homeworks |
 | homework(evtId) | one homework or null |
-| setHomeworkDone(evtIdOrItem, done = true) | the updated homework, sends the documented form body homeworkMarkedDone=true or false |
+| setHomeworkDone(evtIdOrItem, done = true) | the updated homework, sends a json body {"homeworkMarkedDone": true or false}, as seen in the real web client traffic |
 | downloadTeacherFile(a, b, c) | file, the ids are not fully documented |
 | downloadStudentFile(a, b, c) | file, the ids are not fully documented |
 | sendHomeworkMessage(a, b, body) | experimental |

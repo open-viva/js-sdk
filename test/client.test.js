@@ -65,15 +65,15 @@ test('picks an account when several match', async () => {
   assert.ok(calls[1].includes('aLoginSam'));
 });
 
-test('marks a homework as done with the documented form body', async () => {
+test('marks a homework as done with the json body the web client sends', async () => {
   const { f, log } = fake({ setHomeworkMarkedDone: () => json({ evtId: 1, homeworkMarkedDone: true }) });
   const item = await make(f).setHomeworkDone(1, true);
   assert.equal(item.homeworkMarkedDone, true);
   const post = log.find((r) => r.url.includes('setHomeworkMarkedDone'));
   assert.equal(post.method, 'POST');
   assert.ok(post.url.endsWith('/students/123/homeworks/setHomeworkMarkedDone/NEWDC/1'));
-  assert.equal(post.body, 'homeworkMarkedDone=true');
-  assert.equal(post.headers['Content-Type'], 'application/x-www-form-urlencoded');
+  assert.equal(post.body, '{"homeworkMarkedDone":true}');
+  assert.equal(post.headers['Content-Type'], 'application/json');
 });
 
 test('uses the evtCode of a homework item and can undo', async () => {
@@ -81,7 +81,7 @@ test('uses the evtCode of a homework item and can undo', async () => {
   await make(f).setHomeworkDone({ evtId: 2, evtCode: 'XYZ' }, false);
   const post = log.find((r) => r.url.includes('setHomeworkMarkedDone'));
   assert.ok(post.url.endsWith('/setHomeworkMarkedDone/XYZ/2'));
-  assert.equal(post.body, 'homeworkMarkedDone=false');
+  assert.equal(post.body, '{"homeworkMarkedDone":false}');
 });
 
 test('downloads a notice attachment through the 302', async () => {
